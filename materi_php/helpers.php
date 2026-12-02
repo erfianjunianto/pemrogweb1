@@ -45,7 +45,7 @@ function redirectWith($url, $type, $message, $oldData = []) {
 // 4. AMBIL FLASH MESSAGE (Hanya sekali tampil, lalu dihapus)
 // ---------------------------------------------------------
 function getFlash() {
-    session_start();
+    // session_start();
     if (isset($_SESSION['flash'])) {
         $flash = $_SESSION['flash'];
         unset($_SESSION['flash']); // Hapus supaya tidak muncul lagi saat refresh
@@ -58,7 +58,7 @@ function getFlash() {
 // 5. AMBIL OLD INPUT (Untuk Sticky Form)
 // ---------------------------------------------------------
 function getOld($key, $default = '') {
-    session_start();
+    // session_start();
     $old = $_SESSION['old'][$key] ?? $default;
     // Hapus old data setelah diambil agar tidak menempel permanen
     if (isset($_SESSION['old'][$key])) unset($_SESSION['old'][$key]);
