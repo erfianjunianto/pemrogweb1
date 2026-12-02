@@ -67,7 +67,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </label>
                 </div>
             </div>
-
+            <div>
+                <label class="block text-sm font-medium text-slate-700">Alamat</label>
+                <textarea name="alamat" rows="3" class="w-full mt-1 p-2 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-amber-500"><?= e($mhs['alamat']) ?></textarea>
+            </div>
             <button type="submit" class="w-full mt-4 bg-amber-500 text-white py-2 rounded-lg hover:bg-amber-600 transition font-bold">
                 Update Data
             </button>

@@ -1,8 +1,8 @@
 <?php
 // db.php - Konfigurasi Koneksi Database terpusat dengan PDO
-$host     = 'localhost';
-$dbname   = 'db_akademik';
-$username = 'root';
+$host     = 'localhost'; // bisa berupa IP Address atau nama host database
+$dbname   = 'db_akademik'; // Nama Database yang akan digunakan di project ini
+$username = 'root'; // username default MariaDB/MySQL di XAMPP/Laragon adalah 'root'
 $password = 'password'; // Sesuaikan jika MySQL XAMPP/Laragon memiliki password
 
 $dsn = "mysql:host=$host;dbname=$dbname;charset=utf8mb4";

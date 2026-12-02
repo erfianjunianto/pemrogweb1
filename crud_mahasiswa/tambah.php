@@ -5,14 +5,13 @@ $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     
-        function cleanInput($data) {
-            $data = trim($data);
-            $data = stripslashes($data);
-            $data = htmlspecialchars($data, ENT_QUOTES, 'UTF-8');
-            return $data;
-        }
+    function cleanInput($data) {
+        $data = trim($data);
+        $data = stripslashes($data);
+        $data = htmlspecialchars($data, ENT_QUOTES, 'UTF-8');
+        return $data;
+    }
     
-
     // Sanitasi input
     $nim = cleanInput($_POST['nim']);
     $nama = cleanInput($_POST['nama']);
@@ -68,6 +67,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <label><input type="radio" name="jenis_kelamin" value="Laki-laki" checked> Laki-laki</label>
                     <label><input type="radio" name="jenis_kelamin" value="Perempuan"> Perempuan</label>
                 </div>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700">Alamat</label>
+                <textarea name="alamat" rows="3" class="w-full mt-1 p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
             </div>
             <button type="submit" class="w-full mt-4 bg-slate-900 text-white py-2 rounded-lg hover:bg-amber-600 transition duration-200 font-bold">
                 Simpan Data

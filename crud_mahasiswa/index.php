@@ -66,7 +66,7 @@ $msg = $_GET['msg'] ?? '';
                 <th>NIM</th>
                 <th>Nama Lengkap</th>
                 <th>Prodi</th>
-                <th>Gender</th>
+                <th>Jenis Kelamin</th>
                 <th style="width: 210px;">Aksi</th>
             </tr>
         </thead>
@@ -84,10 +84,10 @@ $msg = $_GET['msg'] ?? '';
                     <td><?= e($row['prodi']) ?></td>
                     <td><?= e($row['jenis_kelamin']) ?></td>
                     <td class="actions">
-                        <a href="detail.php?id=<?= $row['id'] ?>" class="btn btn-detail" title="Lihat Detail">🔍 Detail</a>
-                        <a href="edit.php?id=<?= $row['id'] ?>" class="btn btn-edit" title="Ubah Data">✏️ Edit</a>
+                        <a href="detail.php?id=<?= $row['id'] ?>" class="btn btn-detail" title="Lihat Detail">Detail</a>
+                        <a href="edit.php?id=<?= $row['id'] ?>" class="btn btn-edit" title="Ubah Data">Edit</a>
                         <a href="hapus.php?id=<?= $row['id'] ?>" class="btn btn-delete" 
-                           onclick="return confirm('Apakah Anda yakin ingin menghapus data <?= e($row['nama']) ?>?');" title="Hapus Data">🗑️ Hapus</a>
+                           onclick="return confirm('Apakah Anda yakin ingin menghapus data <?= e($row['nama']) ?>?');" title="Hapus Data">Hapus</a>
                     </td>
                 </tr>
                 <?php endforeach; ?>
