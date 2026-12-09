@@ -1,0 +1,89 @@
+<?php
+require_once 'db.php';
+
+$query = $pdo->query("SELECT * FROM dosen ORDER BY id DESC");
+$dosens = $query->fetchAll();
+$msg = $_GET['msg'] ?? '';
+?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Dosen - ARS University</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #f1f5f9; color: #1e293b; padding: 30px 15px; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-top: 5px solid #0e2a47; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+        h2 { color: #0e2a47; font-size: 1.5rem; }
+        
+        .btn { display: inline-block; padding: 8px 14px; text-decoration: none; border-radius: 5px; font-size: 0.85rem; font-weight: 600; transition: 0.2s; border: none; cursor: pointer; }
+        .btn-add { background: #f59e0b; color: #0e2a47; } .btn-add:hover { background: #d97706; color: white; }
+        .btn-edit { background: #f59e0b; color: white; } .btn-edit:hover { background: #d97706; }
+        .btn-delete { background: #dc2626; color: white; } .btn-delete:hover { background: #b91c1c; }
+        .btn-back { background: #64748b; color: white; } .btn-back:hover { background: #475569; }
+        
+        .alert { padding: 12px; border-radius: 5px; margin-bottom: 20px; font-size: 0.9rem; font-weight: 500; }
+        .alert-success { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+        .alert-danger { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+        th { background: #0e2a47; color: white; text-align: left; padding: 12px; }
+        td { padding: 12px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+        tr:hover { background-color: #f8fafc; }
+        .actions { display: flex; gap: 6px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>👨‍🏫 Daftar Dosen</h2>
+        <div>
+            <a href="index.php" class="btn btn-back">⬅️ Home</a>
+            <a href="tambah_dosen.php" class="btn btn-add">➕ Tambah Dosen</a>
+        </div>
+    </div>
+
+    <?php if ($msg === 'added'): ?> <div class="alert alert-success">✅ Data dosen berhasil ditambahkan!</div>
+    <?php elseif ($msg === 'updated'): ?> <div class="alert alert-success">✅ Data dosen berhasil diperbarui!</div>
+    <?php elseif ($msg === 'deleted'): ?> <div class="alert alert-danger">🗑️ Data dosen telah dihapus.</div>
+    <?php endif; ?>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 50px;">No</th>
+                <th>Nama Dosen</th>
+                <th>Email</th>
+                <th>Homebase</th>
+                <th style="width: 150px;">Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php if (empty($dosens)): ?>
+                <tr>
+                    <td colspan="5" style="text-align: center; color: #64748b; padding: 20px;">Belum ada data dosen.</td>
+                </tr>
+            <?php else: ?>
+                <?php $no = 1; foreach ($dosens as $dosen): ?>
+                <tr>
+                    <td><?= $no++ ?></td>
+                    <td><strong><?= e($dosen['nama_dosen']) ?></strong></td>
+                    <td><?= e($dosen['email_dosen']) ?></td>
+                    <td><?= e($dosen['homebase']) ?></td>
+                    <td class="actions">
+                        <a href="edit_dosen.php?id=<?= $dosen['id'] ?>" class="btn btn-edit">Edit</a>
+                        <a href="hapus_dosen.php?id=<?= $dosen['id'] ?>" class="btn btn-delete" 
+                           onclick="return confirm('Yakin hapus data?');">Hapus</a>
+                    </td>
+                </tr>
+                <?php endforeach; ?>
+            <?php endif; ?>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
