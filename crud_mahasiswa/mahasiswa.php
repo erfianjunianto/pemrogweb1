@@ -16,8 +16,11 @@ $msg = $_GET['msg'] ?? '';
     <title>Data Mahasiswa - ARS University</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
-        body { background-color: #f1f5f9; color: #1e293b; padding: 30px 15px; }
-        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-top: 5px solid #0e2a47; }
+        body { background-color: #f1f5f9; color: #1e293b; padding: 0; }
+        .navbar { background: #0e2a47; padding: 15px 30px; display: flex; gap: 20px; }
+        .navbar a { color: white; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+        .navbar a:hover { color: #f59e0b; }
+        .container { max-width: 1000px; margin: 30px auto; padding: 25px; background: white; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-top: 5px solid #0e2a47; }
         .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
         h2 { color: #0e2a47; font-size: 1.5rem; }
         
@@ -27,7 +30,8 @@ $msg = $_GET['msg'] ?? '';
         .btn-detail { background: #0284c7; color: white; } .btn-detail:hover { background: #0369a1; }
         .btn-edit { background: #f59e0b; color: white; } .btn-edit:hover { background: #d97706; }
         .btn-delete { background: #dc2626; color: white; } .btn-delete:hover { background: #b91c1c; }
-        
+        .btn-back { background: #64748b; color: white; } .btn-back:hover { background: #475569; }
+
         /* Notifikasi Alert */
         .alert { padding: 12px; border-radius: 5px; margin-bottom: 20px; font-size: 0.9rem; font-weight: 500; }
         .alert-success { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
@@ -43,11 +47,17 @@ $msg = $_GET['msg'] ?? '';
 </head>
 <body>
 
+<nav class="navbar">
+    <a href="index.php">Home</a>
+    <a href="mahasiswa.php">Data Mahasiswa</a>
+    <a href="dosen.php">Data Dosen</a>
+    <a href="matakuliah.php">Data Matakuliah</a>
+    <a href="jadwal.php">Data Jadwal</a>
+</nav>
+
 <div class="container">
-    <div class="header">
-        <h2>🎓 Sistem Data Mahasiswa</h2>
-        <a href="tambah.php" class="btn btn-add">➕ Tambah Mahasiswa Baru</a>
-    </div>
+    <h2>🎓 Sistem Data Mahasiswa</h2>
+    <a href="tambah.php" class="btn btn-add" style="display: inline-block; margin-bottom: 20px;">➕ Tambah Mahasiswa Baru</a>
 
     <!-- NOTIFIKASI PESAN -->
     <?php if ($msg === 'added'): ?>

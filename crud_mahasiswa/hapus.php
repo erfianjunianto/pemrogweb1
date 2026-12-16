@@ -7,5 +7,5 @@ if ($id) {
     $stmt->execute([$id]);
 }
 
-header("Location: index.php?msg=deleted");
+header("Location: mahasiswa.php?msg=deleted");
 exit;

@@ -1,16 +1,11 @@
 <?php
 require_once 'db.php';
 
-
-// 1. Ambil ID dari URL
 $id = $_GET['id'] ?? 0;
-
-// 2. Ambil data mahasiswa berdasarkan ID
 $stmt = $pdo->prepare("SELECT * FROM mahasiswa WHERE id = ?");
 $stmt->execute([$id]);
 $mhs = $stmt->fetch();
 
-// 3. Jika data tidak ditemukan, redirect ke index
 if (!$mhs) {
     header("Location: index.php?msg=notfound");
     exit;
@@ -21,53 +16,64 @@ if (!$mhs) {
 <head>
     <meta charset="UTF-8">
     <title>Detail Mahasiswa</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #f1f5f9; color: #1e293b; padding: 0; }
+        .navbar { background: #0e2a47; padding: 15px 30px; display: flex; gap: 20px; }
+        .navbar a { color: white; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+        .navbar a:hover { color: #f59e0b; }
+        .container { max-width: 600px; margin: 30px auto; padding: 25px; background: white; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-top: 5px solid #0e2a47; }
+        h2 { color: #0e2a47; font-size: 1.5rem; margin-bottom: 20px; }
+        .detail-row { display: flex; padding: 10px 0; border-bottom: 1px solid #e2e8f0; }
+        .detail-label { width: 150px; font-weight: 600; color: #64748b; }
+        .btn { display: inline-block; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-size: 0.9rem; font-weight: 600; transition: 0.2s; border: none; cursor: pointer; }
+        .btn-edit { background: #f59e0b; color: #0e2a47; } .btn-edit:hover { background: #d97706; color: white; }
+        .btn-back { background: #64748b; color: white; } .btn-back:hover { background: #475569; }
+    </style>
 </head>
-<body class="bg-slate-100 min-h-screen p-6">
+<body>
 
-    <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden border border-slate-200">
-        <!-- Header Card -->
-        <div class="bg-slate-900 p-6">
-            <h2 class="text-white text-2xl font-bold">Detail Mahasiswa</h2>
-            <p class="text-slate-400 text-sm">Informasi lengkap data diri mahasiswa</p>
-        </div>
+<nav class="navbar">
+    <a href="index.php">Home</a>
+    <a href="mahasiswa.php">Data Mahasiswa</a>
+    <a href="dosen.php">Data Dosen</a>
+    <a href="matakuliah.php">Data Matakuliah</a>
+    <a href="jadwal.php">Data Jadwal</a>
+</nav>
 
-        <!-- Body Card -->
-        <div class="p-6">
-            <div class="space-y-4">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-2 py-2 border-b">
-                    <span class="font-semibold text-slate-500">NIM</span>
-                    <span class="md:col-span-2 text-slate-900 font-mono font-bold"><?= e($mhs['nim']) ?></span>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-2 py-2 border-b">
-                    <span class="font-semibold text-slate-500">Nama Lengkap</span>
-                    <span class="md:col-span-2 text-slate-900"><?= e($mhs['nama']) ?></span>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-2 py-2 border-b">
-                    <span class="font-semibold text-slate-500">Email</span>
-                    <span class="md:col-span-2 text-slate-900"><?= e($mhs['email']) ?></span>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-2 py-2 border-b">
-                    <span class="font-semibold text-slate-500">Program Studi</span>
-                    <span class="md:col-span-2 text-slate-900"><?= e($mhs['prodi']) ?></span>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-2 py-2 border-b">
-                    <span class="font-semibold text-slate-500">Jenis Kelamin</span>
-                    <span class="md:col-span-2 text-slate-900"><?= e($mhs['jenis_kelamin']) ?></span>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-2 py-2">
-                    <span class="font-semibold text-slate-500">Alamat</span>
-                    <span class="md:col-span-2 text-slate-900 leading-relaxed"><?= e($mhs['alamat'] ?: 'Tidak ada alamat') ?></span>
-                </div>
-            </div>
-
-            <!-- Button Action -->
-            <div class="mt-8 flex gap-3">
-                <a href="index.php" class="px-5 py-2 bg-slate-600 text-white rounded-lg hover:bg-slate-700 transition">Kembali</a>
-                <a href="edit.php?id=<?= $mhs['id'] ?>" class="px-5 py-2 bg-amber-500 text-white rounded-lg hover:bg-amber-600 transition">Edit Data</a>
-            </div>
-        </div>
+<div class="container">
+    <h2>📋 Detail Mahasiswa</h2>
+    
+    <div class="detail-row">
+        <div class="detail-label">NIM</div>
+        <div><?= e($mhs['nim']) ?></div>
     </div>
+    <div class="detail-row">
+        <div class="detail-label">Nama</div>
+        <div><?= e($mhs['nama']) ?></div>
+    </div>
+    <div class="detail-row">
+        <div class="detail-label">Email</div>
+        <div><?= e($mhs['email']) ?></div>
+    </div>
+    <div class="detail-row">
+        <div class="detail-label">Prodi</div>
+        <div><?= e($mhs['prodi']) ?></div>
+    </div>
+    <div class="detail-row">
+        <div class="detail-label">Jenis Kelamin</div>
+        <div><?= e($mhs['jenis_kelamin']) ?></div>
+    </div>
+    <div class="detail-row">
+        <div class="detail-label">Alamat</div>
+        <div><?= e($mhs['alamat'] ?: '-') ?></div>
+    </div>
+
+    <div style="margin-top: 20px; display: flex; gap: 10px;">
+        <a href="mahasiswa.php" class="btn btn-back">Kembali</a>
+        <a href="edit.php?id=<?= $mhs['id'] ?>" class="btn btn-edit">Edit Data</a>
+    </div>
+</div>
 
 </body>
 </html>

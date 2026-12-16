@@ -51,3 +51,33 @@ create table jadwal_detail (
     FOREIGN KEY (id_jadwal) REFERENCES jadwal(id),
     FOREIGN KEY (id_mahasiswa) REFERENCES mahasiswa(id)
 );
+
+ALTER TABLE `db_akademik`.`jadwal_detail` 
+ADD COLUMN `presensi` SET('H', 'I', 'S', 'A') NULL DEFAULT 'H' AFTER `pertemuan`,
+CHANGE COLUMN `ruang` `pertemuan` VARCHAR(20) NOT NULL ;
+
+
+SELECT 
+    jadwal.hari, 
+    jadwal.jam_mulai, 
+    jadwal.jam_selesai, 
+    dosen.nama_dosen, 
+    dosen.homebase, 
+    mata_kuliah.nama_mk, 
+    mata_kuliah.sks 
+FROM jadwal
+INNER JOIN dosen ON jadwal.id_dosen = dosen.id
+INNER JOIN mata_kuliah ON jadwal.id_mk = mata_kuliah.id and dosen.id=2;
+
+select 
+dosen.nama_dosen,
+jadwal.hari,jadwal.jam_mulai,jadwal.jam_selesai, 
+jadwal_detail.pertemuan,
+mahasiswa.nim, mahasiswa.nama,
+jadwal_detail.presensi
+from 
+jadwal 
+inner join dosen on jadwal.id_dosen=dosen.id
+inner join jadwal_detail on jadwal_detail.id_jadwal=jadwal.id
+inner join mahasiswa on jadwal_detail.id_mahasiswa=mahasiswa.id
+and jadwal.id=4; 

@@ -13,8 +13,11 @@ $msg = $_GET['msg'] ?? '';
     <title>Data Dosen - ARS University</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
-        body { background-color: #f1f5f9; color: #1e293b; padding: 30px 15px; }
-        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-top: 5px solid #0e2a47; }
+        body { background-color: #f1f5f9; color: #1e293b; padding: 0; }
+        .navbar { background: #0e2a47; padding: 15px 30px; display: flex; gap: 20px; }
+        .navbar a { color: white; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+        .navbar a:hover { color: #f59e0b; }
+        .container { max-width: 1000px; margin: 30px auto; padding: 25px; background: white; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-top: 5px solid #0e2a47; }
         .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
         h2 { color: #0e2a47; font-size: 1.5rem; }
         
@@ -37,14 +40,17 @@ $msg = $_GET['msg'] ?? '';
 </head>
 <body>
 
+<nav class="navbar">
+    <a href="index.php">Home</a>
+    <a href="mahasiswa.php">Data Mahasiswa</a>
+    <a href="dosen.php">Data Dosen</a>
+    <a href="matakuliah.php">Data Matakuliah</a>
+    <a href="jadwal.php">Data Jadwal</a>
+</nav>
+
 <div class="container">
-    <div class="header">
-        <h2>👨‍🏫 Daftar Dosen</h2>
-        <div>
-            <a href="index.php" class="btn btn-back">⬅️ Home</a>
-            <a href="tambah_dosen.php" class="btn btn-add">➕ Tambah Dosen</a>
-        </div>
-    </div>
+    <h2>👨‍🏫 Daftar Dosen</h2>
+    <a href="tambah_dosen.php" class="btn btn-add" style="display: inline-block; margin-bottom: 20px;">➕ Tambah Dosen</a>
 
     <?php if ($msg === 'added'): ?> <div class="alert alert-success">✅ Data dosen berhasil ditambahkan!</div>
     <?php elseif ($msg === 'updated'): ?> <div class="alert alert-success">✅ Data dosen berhasil diperbarui!</div>

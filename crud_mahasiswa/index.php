@@ -31,8 +31,8 @@ $jml_mk = $pdo->query("SELECT COUNT(*) FROM mata_kuliah")->fetchColumn();
     <a href="index.php">Home</a>
     <a href="mahasiswa.php">Data Mahasiswa</a>
     <a href="dosen.php">Data Dosen</a>
-    <a href="#">Data Matakuliah</a>
-    <a href="#">Data Jadwal</a>
+    <a href="matakuliah.php">Data Matakuliah</a>
+    <a href="jadwal.php">Data Jadwal</a>
 </nav>
 
 <div class="container">

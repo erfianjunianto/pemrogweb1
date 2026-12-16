@@ -3,7 +3,6 @@ require_once 'db.php';
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
     
     function cleanInput($data) {
         $data = trim($data);
@@ -12,7 +11,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         return $data;
     }
     
-    // Sanitasi input
     $nim = cleanInput($_POST['nim']);
     $nama = cleanInput($_POST['nama']);
     $email = cleanInput($_POST['email']);
@@ -25,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $stmt = $pdo->prepare("INSERT INTO mahasiswa (nim, nama, email, prodi, jenis_kelamin, alamat) VALUES (?, ?, ?, ?, ?, ?)");
         $stmt->execute([$nim, $nama, $email, $prodi, $jk, $alamat]);
-        header("Location: index.php?msg=added");
+        header("Location: mahasiswa.php?msg=added");
         exit;
     }
 }
@@ -35,47 +33,74 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <title>Tambah Mahasiswa</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #f1f5f9; color: #1e293b; padding: 0; }
+        .navbar { background: #0e2a47; padding: 15px 30px; display: flex; gap: 20px; }
+        .navbar a { color: white; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+        .navbar a:hover { color: #f59e0b; }
+        .container { max-width: 600px; margin: 30px auto; padding: 25px; background: white; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-top: 5px solid #0e2a47; }
+        h2 { color: #0e2a47; font-size: 1.5rem; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; color: #334155; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 0.9rem; }
+        .btn { display: inline-block; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-size: 0.9rem; font-weight: 600; transition: 0.2s; border: none; cursor: pointer; }
+        .btn-submit { background: #f59e0b; color: #0e2a47; } .btn-submit:hover { background: #d97706; color: white; }
+        .btn-back { background: #64748b; color: white; } .btn-back:hover { background: #475569; }
+        .alert { padding: 12px; border-radius: 5px; margin-bottom: 20px; font-size: 0.9rem; font-weight: 500; background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+    </style>
 </head>
-<body class="bg-slate-100 p-6">
-    <div class="max-w-lg mx-auto bg-white p-8 rounded-xl shadow-md border-t-4 border-slate-900">
-        <h2 class="text-2xl font-bold text-slate-900 mb-6">Tambah Data Mahasiswa</h2>
-        
-        <form method="POST" class="space-y-4">
-            <div>
-                <label class="block text-sm font-medium text-slate-700">NIM</label>
-                <input type="text" name="nim" required class="w-full mt-1 p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+<body>
+
+<nav class="navbar">
+    <a href="index.php">Home</a>
+    <a href="mahasiswa.php">Data Mahasiswa</a>
+    <a href="dosen.php">Data Dosen</a>
+    <a href="matakuliah.php">Data Matakuliah</a>
+    <a href="jadwal.php">Data Jadwal</a>
+</nav>
+
+<div class="container">
+    <h2>➕ Tambah Mahasiswa</h2>
+    <?php if ($error): ?><div class="alert"><?= $error ?></div><?php endif; ?>
+    
+    <form method="POST">
+        <div class="form-group">
+            <label>NIM</label>
+            <input type="text" name="nim" required>
+        </div>
+        <div class="form-group">
+            <label>Nama</label>
+            <input type="text" name="nama" required>
+        </div>
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email">
+        </div>
+        <div class="form-group">
+            <label>Prodi</label>
+            <select name="prodi">
+                <option>Teknik Informatika</option>
+                <option>Sistem Informasi</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Jenis Kelamin</label>
+            <div style="display: flex; gap: 20px;">
+                <label><input type="radio" name="jenis_kelamin" value="Laki-laki" checked> Laki-laki</label>
+                <label><input type="radio" name="jenis_kelamin" value="Perempuan"> Perempuan</label>
             </div>
-            <div>
-                <label class="block text-sm font-medium text-slate-700">Nama</label>
-                <input type="text" name="nama" required class="w-full mt-1 p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-            </div>
-            <div>
-                <label class="block text-sm font-medium text-slate-700">Email</label>
-                <input type="email" name="email" class="w-full mt-1 p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-            </div>
-            <div>
-                <label class="block text-sm font-medium text-slate-700">Prodi</label>
-                <select name="prodi" class="w-full mt-1 p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-                    <option>Teknik Informatika</option>
-                    <option>Sistem Informasi</option>
-                </select>
-            </div>
-            <div>
-                <label class="block text-sm font-medium text-slate-700">Jenis Kelamin</label>
-                <div class="flex gap-4 mt-2">
-                    <label><input type="radio" name="jenis_kelamin" value="Laki-laki" checked> Laki-laki</label>
-                    <label><input type="radio" name="jenis_kelamin" value="Perempuan"> Perempuan</label>
-                </div>
-            </div>
-            <div>
-                <label class="block text-sm font-medium text-slate-700">Alamat</label>
-                <textarea name="alamat" rows="3" class="w-full mt-1 p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
-            </div>
-            <button type="submit" class="w-full mt-4 bg-slate-900 text-white py-2 rounded-lg hover:bg-amber-600 transition duration-200 font-bold">
-                Simpan Data
-            </button>
-        </form>
-    </div>
+        </div>
+        <div class="form-group">
+            <label>Alamat</label>
+            <textarea name="alamat" rows="3"></textarea>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <button type="submit" class="btn btn-submit">Simpan Data</button>
+            <a href="mahasiswa.php" class="btn btn-back">Batal</a>
+        </div>
+    </form>
+</div>
+
 </body>
 </html>

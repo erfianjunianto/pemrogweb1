@@ -1,10 +1,10 @@
 <?php
 require_once 'db.php';
 
-if (isset($_POST['submit'])) {
-    $nama = $_POST['nama_dosen'];
-    $email = $_POST['email_dosen'];
-    $homebase = $_POST['homebase'];
+if (isset($_POST['kirim'])) { // cek apakah tombol submit sudah ditekan
+    $nama = $_POST['nama_dosen']; // data yang ditangkap dari form name="nama_dosen"
+    $email = $_POST['email_dosen']; // data yang ditangkap dari form name="email_dosen"
+    $homebase = $_POST['homebase']; // data yang ditangkap dari form name="homebase"
 
     $stmt = $pdo->prepare("INSERT INTO dosen (nama_dosen, email_dosen, homebase) VALUES (?, ?, ?)");
     $stmt->execute([$nama, $email, $homebase]);
@@ -35,7 +35,7 @@ if (isset($_POST['submit'])) {
                 <label>Homebase</label>
                 <input type="text" name="homebase" class="w-full border p-2 rounded" required>
             </div>
-            <button type="submit" name="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Simpan</button>
+            <button type="submit" name="kirim" class="bg-blue-600 text-white px-4 py-2 rounded">Simpan</button>
             <a href="dosen.php" class="text-gray-500 ml-2">Batal</a>
         </form>
     </div>
