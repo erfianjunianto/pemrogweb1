@@ -15,7 +15,7 @@ $jml_mk = $pdo->query("SELECT COUNT(*) FROM mata_kuliah")->fetchColumn();
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
         body { background-color: #f1f5f9; color: #1e293b; padding: 0; }
-        .navbar { background: #0e2a47; padding: 15px 30px; display: flex; gap: 20px; }
+        .navbar { background: #0e2a47; padding: 15px 30px; display: flex; gap: 20px; justify-content: center; }
         .navbar a { color: white; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
         .navbar a:hover { color: #f59e0b; }
         .container { max-width: 1000px; margin: 30px auto; padding: 0 15px; }

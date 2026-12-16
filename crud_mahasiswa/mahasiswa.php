@@ -14,7 +14,8 @@ $msg = $_GET['msg'] ?? '';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Mahasiswa - ARS University</title>
-    <style>
+    <link rel="stylesheet" href="style.css">
+    <!-- <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
         body { background-color: #f1f5f9; color: #1e293b; padding: 0; }
         .navbar { background: #0e2a47; padding: 15px 30px; display: flex; gap: 20px; }
@@ -43,7 +44,7 @@ $msg = $_GET['msg'] ?? '';
         td { padding: 12px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
         tr:hover { background-color: #f8fafc; }
         .actions { display: flex; gap: 6px; }
-    </style>
+    </style> -->
 </head>
 <body>
 
