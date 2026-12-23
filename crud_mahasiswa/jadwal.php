@@ -3,6 +3,9 @@ require_once 'db.php';
 
 $query = $pdo->query("SELECT     
     jadwal.id,
+    jadwal.hari, 
+    jadwal.jam_mulai, 
+    jadwal.jam_selesai,
     dosen.nama_dosen, 
     dosen.homebase, 
     mata_kuliah.nama_mk, 
@@ -43,6 +46,7 @@ $jadwals = $query->fetchAll();
                 <th>SKS</th>
                 <th>Dosen Pengampu</th>
                 <th>Program Studi</th>
+                <th>Hari/Jam</th>
                 <th>Aksi</th>
             </tr>
         </thead>
@@ -59,6 +63,7 @@ $jadwals = $query->fetchAll();
                     <td><?= e($row['sks']) ?></td>
                     <td><?= e($row['nama_dosen']) ?></td>
                     <td><?= e($row['homebase']) ?></td>
+                    <td><?= e($row['hari']) ?>, <?= e($row['jam_mulai']) ?>-<?= e($row['jam_selesai']) ?></td>
                     <td class="actions">
                         <a href="jadwal_detail.php?id=<?= $row['id'] ?>" class="btn btn-detail" title="Lihat Detail">Pertemuan</a>
                     </td>
