@@ -1,10 +1,8 @@
 <?php
 require_once 'db.php';
 
-$query = $pdo->query("SELECT 
-    jadwal.hari, 
-    jadwal.jam_mulai, 
-    jadwal.jam_selesai, 
+$query = $pdo->query("SELECT     
+    jadwal.id,
     dosen.nama_dosen, 
     dosen.homebase, 
     mata_kuliah.nama_mk, 
@@ -41,12 +39,11 @@ $jadwals = $query->fetchAll();
         <thead>
             <tr>
                 <th style="width: 50px;">No</th>
-                <th>Hari</th>
-                <th>Jam</th>
                 <th>Mata Kuliah</th>
                 <th>SKS</th>
                 <th>Dosen Pengampu</th>
-                <th>Homebase</th>
+                <th>Program Studi</th>
+                <th>Aksi</th>
             </tr>
         </thead>
         <tbody>
@@ -58,12 +55,13 @@ $jadwals = $query->fetchAll();
                 <?php $no = 1; foreach ($jadwals as $row): ?>
                 <tr>
                     <td><?= $no++ ?></td>
-                    <td><?= e($row['hari']) ?></td>
-                    <td><?= e($row['jam_mulai']) ?> - <?= e($row['jam_selesai']) ?></td>
                     <td><strong><?= e($row['nama_mk']) ?></strong></td>
                     <td><?= e($row['sks']) ?></td>
                     <td><?= e($row['nama_dosen']) ?></td>
                     <td><?= e($row['homebase']) ?></td>
+                    <td class="actions">
+                        <a href="jadwal_detail.php?id=<?= $row['id'] ?>" class="btn btn-detail" title="Lihat Detail">Pertemuan</a>
+                    </td>
                 </tr>
                 <?php endforeach; ?>
             <?php endif; ?>
